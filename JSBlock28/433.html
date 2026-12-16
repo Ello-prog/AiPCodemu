@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<title>JSBlock28. Контекст</title>
+	<style>
+		hr { margin: 24px 0; }
+	</style>
+</head>
+<body>
+
+<h2>435. Потеря контекста</h2>
+<input id="elem-435" value="текст">
+<p>В parent this — инпут, выведется его value. В child при strict mode this равен undefined, поэтому this.value даёт ошибку.</p>
+<script> // 435
+'use strict';
+{
+	let elem = document.querySelector('#elem-435');
+	elem.addEventListener('blur', parent);
+	function parent() {
+		console.log(this.value);
+		let self = this;
+		function child() {
+			console.log(self.value);
+		}
+		child();
+	}
+}
+</script>
+
+<hr>
+
+<h2>437. Решение через переменную</h2>
+<input id="elem-437" value="3">
+<script> // 437
+'use strict';
+{
+	let elem = document.querySelector('#elem-437');
+	elem.addEventListener('blur', func);
+	function func() {
+		let self = this;
+		alert(square());
+		function square() {
+			return self.value * self.value;
+		}
+	}
+}
+</script>
+
+<hr>
+
+<h2>438. Решение через параметр</h2>
+<input id="elem-438" value="3">
+<script> // 438
+'use strict';
+{
+	let elem = document.querySelector('#elem-438');
+	elem.addEventListener('blur', func);
+	function func() {
+		alert(square(this));
+		function square(self) {
+			return self.value * self.value;
+		}
+	}
+}
+</script>
+
+<hr>
+
+<h2>439. Решение через стрелочную функцию</h2>
+<input id="elem-439" value="3">
+<script> // 439
+'use strict';
+{
+	let elem = document.querySelector('#elem-439');
+	elem.addEventListener('blur', func);
+	function func() {
+		let square = () => {
+			return this.value * this.value;
+		};
+		alert(square());
+	}
+}
+</script>
+
+<hr>
+
+<h2>440. call</h2>
+<input id="elem-440-1" value="text1">
+<input id="elem-440-2" value="text2">
+<input id="elem-440-3" value="text3">
+<script> // 440
+'use strict';
+{
+	function func() {
+		console.log(this.value);
+	}
+	func.call(document.querySelector('#elem-440-1'));
+	func.call(document.querySelector('#elem-440-2'));
+	func.call(document.querySelector('#elem-440-3'));
+}
+</script>
+
+<hr>
+
+<h2>441. call с параметрами</h2>
+<input id="elem-441" value="hello">
+<script> // 441
+'use strict';
+{
+	let elem = document.querySelector('#elem-441');
+	function func(surname, name) {
+		console.log(this.value + ', ' + name + ' ' + surname);
+	}
+	func.call(elem, 'Smit', 'John');
+}
+</script>
+
+<hr>
+
+<h2>442. apply</h2>
+<input id="elem-442" value="hello">
+<script> // 442
+'use strict';
+{
+	let elem = document.querySelector('#elem-442');
+	function func(surname, name) {
+		console.log(this.value + ', ' + surname + ' ' + name);
+	}
+	func.apply(elem, ['John', 'Smit']);
+}
+</script>
+
+<hr>
+
+<h2>443. bind</h2>
+<input id="elem-443" value="hello">
+<script> // 443
+'use strict';
+{
+	let elem = document.getElementById('elem-443');
+	function func(name, surname) {
+		console.log(this.value + ', ' + name + ' ' + surname);
+	}
+	func = func.bind(elem);
+	func('John', 'Smit');
+	func('Eric', 'Luis');
+}
+</script>
+
+</body>
+</html>

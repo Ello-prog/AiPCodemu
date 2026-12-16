@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<title>JSBlock30. Манипулирование элементами</title>
+	<style>
+		hr { margin: 24px 0; }
+		td { border: 1px solid #999; padding: 4px 8px; }
+	</style>
+</head>
+<body>
+
+<h2>455. Создание и вставка</h2>
+<ol id="ol-455"></ol>
+<ol id="ol-455-2"></ol>
+<button id="btn-455">click me</button>
+<script> // 455
+'use strict';
+{
+	let ol = document.querySelector('#ol-455');
+	let li = document.createElement('li');
+	li.textContent = 'item';
+	ol.appendChild(li);
+}
+{
+	let ol = document.querySelector('#ol-455-2');
+	document.querySelector('#btn-455').addEventListener('click', function() {
+		let li = document.createElement('li');
+		li.textContent = 'item';
+		ol.appendChild(li);
+	});
+}
+</script>
+
+<hr>
+
+<h2>456. Событие при вставке</h2>
+<ol id="ol-456"></ol>
+<button id="btn-456">добавить</button>
+<script> // 456
+'use strict';
+{
+	let ol = document.querySelector('#ol-456');
+	document.querySelector('#btn-456').addEventListener('click', function() {
+		let li = document.createElement('li');
+		li.textContent = 'item';
+		li.addEventListener('click', function() {
+			li.textContent += '!';
+		});
+		ol.appendChild(li);
+	});
+}
+</script>
+
+<hr>
+
+<h2>457. Создание в цикле</h2>
+<ul id="ul-457"></ul>
+<script> // 457
+'use strict';
+{
+	let ul = document.querySelector('#ul-457');
+	for (let i = 1; i <= 10; i++) {
+		let li = document.createElement('li');
+		li.textContent = i;
+		ul.appendChild(li);
+	}
+}
+</script>
+
+<hr>
+
+<h2>458. Обработчики в цикле</h2>
+<div id="box-458"></div>
+<p id="text-458"></p>
+<script> // 458
+'use strict';
+{
+	let div = document.querySelector('#box-458');
+	let p = document.querySelector('#text-458');
+	for (let i = 0; i < 5; i++) {
+		let input = document.createElement('input');
+		input.addEventListener('blur', function() {
+			p.textContent = input.value;
+		});
+		div.appendChild(input);
+	}
+}
+</script>
+
+<hr>
+
+<h2>459. Удаление</h2>
+<ul id="list-459">
+	<li>1</li>
+	<li>2</li>
+	<li>3</li>
+</ul>
+<ul id="parent-459">
+	<li>1</li>
+	<li>2</li>
+	<li>3</li>
+</ul>
+<button id="btn-459">удалить последний</button>
+<script> // 459
+'use strict';
+{
+	let items = document.querySelectorAll('#list-459 li');
+	for (let li of items) {
+		li.addEventListener('click', function() {
+			li.remove();
+		});
+	}
+}
+{
+	let parent = document.querySelector('#parent-459');
+	document.querySelector('#btn-459').addEventListener('click', function() {
+		parent.lastElementChild.remove();
+	});
+}
+</script>
+
+<hr>
+
+<h2>460. Вставка с краю</h2>
+<ul id="list-460">
+	<li>text</li>
+	<li>text</li>
+	<li>text</li>
+	<li>text</li>
+	<li>text</li>
+</ul>
+<script> // 460
+'use strict';
+{
+	let ul = document.querySelector('#list-460');
+	let start = document.createElement('li');
+	start.textContent = 'start';
+	let finish = document.createElement('li');
+	finish.textContent = 'finish';
+	ul.prepend(start);
+	ul.append(finish);
+}
+</script>
+
+<hr>
+
+<h2>461. Вставка перед</h2>
+<ul id="parent-461">
+	<li>text</li>
+	<li>text</li>
+	<li id="elem-461">text</li>
+	<li>text</li>
+	<li>text</li>
+</ul>
+<script> // 461
+'use strict';
+{
+	let parent = document.querySelector('#parent-461');
+	let elem = document.querySelector('#elem-461');
+	let li = document.createElement('li');
+	li.textContent = 'new';
+	li.addEventListener('click', function() {
+		li.textContent += '!';
+	});
+	parent.insertBefore(li, elem);
+}
+</script>
+
+<hr>
+
+<h2>462. Смежная вставка</h2>
+<div id="elem-462-1" style="border: 1px solid red;">
+	<p>text</p>
+	<p>text</p>
+	<p>text</p>
+</div>
+<div id="elem-462-2" style="border: 1px solid red;">
+	<p>text</p>
+	<p>text</p>
+	<p>text</p>
+</div>
+<div id="elem-462-3" style="border: 1px solid red;">
+	<p>text</p>
+	<p>text</p>
+	<p>text</p>
+</div>
+<div id="elem-462-4" style="border: 1px solid red;">
+	<p>text</p>
+	<p>text</p>
+	<p>text</p>
+</div>
+<script> // 462
+'use strict';
+{
+	function makeP() {
+		let p = document.createElement('p');
+		p.textContent = '!!!';
+		return p;
+	}
+	document.querySelector('#elem-462-1').insertAdjacentElement('beforebegin', makeP());
+	document.querySelector('#elem-462-2').insertAdjacentElement('afterend', makeP());
+	document.querySelector('#elem-462-3').insertAdjacentElement('afterbegin', makeP());
+	document.querySelector('#elem-462-4').insertAdjacentElement('beforeend', makeP());
+}
+</script>
+
+<hr>
+
+<h2>463. Смежная вставка тегов</h2>
+<div id="elem-463" style="border: 1px solid red;">
+	<p>text</p>
+	<p>text</p>
+	<p>text</p>
+</div>
+<script> // 463
+'use strict';
+{
+	let elem = document.querySelector('#elem-463');
+	elem.insertAdjacentHTML('beforebegin', '<div class="www"><p>text</p><p>text</p><input></div>');
+}
+</script>
+
+<hr>
+
+<h2>464. Клонирование</h2>
+<input id="input-464" value="клон">
+<button id="btn-464">клонировать</button>
+<script> // 464
+'use strict';
+{
+	let input = document.querySelector('#input-464');
+	document.querySelector('#btn-464').addEventListener('click', function() {
+		let clone = input.cloneNode(true);
+		input.insertAdjacentElement('afterend', clone);
+	});
+}
+</script>
+
+<hr>
+
+<h2>465. Проверка элементов</h2>
+<div id="elem-465" class="www"></div>
+<p id="p-465">абзац</p>
+<div id="elem1-465">
+	<p id="elem2-465"></p>
+</div>
+<script> // 465
+'use strict';
+{
+	let elem = document.querySelector('#elem-465');
+	console.log(elem.matches('.www'));
+	console.log(document.querySelector('#p-465').matches('p'));
+	let elem1 = document.querySelector('#elem1-465');
+	let elem2 = document.querySelector('#elem2-465');
+	console.log(elem1.contains(elem2));
+}
+</script>
+
+</body>
+</html>

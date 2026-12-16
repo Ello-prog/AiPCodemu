@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<title>JSBlock33. Модули через замыкания</title>
+	<style>
+		hr { margin: 24px 0; }
+	</style>
+</head>
+<body>
+
+<h2>499. Сумма трёх инпутов</h2>
+<input id="num-499-1" value="1">
+<input id="num-499-2" value="2">
+<input id="num-499-3" value="3">
+<button id="btn-499">сумма</button>
+<script> // 499
+'use strict';
+{
+	;(function(button, input1, input2, input3) {
+		button.addEventListener('click', function() {
+			let sum = Number(input1.value) + Number(input2.value) + Number(input3.value);
+			console.log(sum);
+		});
+	})(
+		document.querySelector('#btn-499'),
+		document.querySelector('#num-499-1'),
+		document.querySelector('#num-499-2'),
+		document.querySelector('#num-499-3')
+	);
+}
+</script>
+
+<hr>
+
+<h2>503. Экспорт переменной и функций</h2>
+<button id="btn-503">вызвать экспорт</button>
+<script> // 503
+'use strict';
+{
+	let exported = (function() {
+		let str1 = 'переменная модуля';
+		let str2 = 'переменная модуля';
+		let str3 = 'переменная модуля';
+
+		function func1() {
+			alert('функция модуля');
+		}
+		function func2() {
+			alert('функция модуля');
+		}
+		function func3() {
+			alert('функция модуля');
+		}
+
+		return {
+			str1: str1,
+			func1: func1,
+			func2: func2,
+		};
+	})();
+
+	document.querySelector('#btn-503').addEventListener('click', function() {
+		console.log(exported.str1);
+		exported.func1();
+		exported.func2();
+	});
+}
+</script>
+
+<hr>
+
+<h2>504. Экспорт объекта</h2>
+<button id="btn-504">вызвать модуль</button>
+<script> // 504
+'use strict';
+{
+	let module = (function() {
+		let str1 = 'module variable';
+		let str2 = 'module variable';
+		let str3 = 'module variable';
+
+		function func1() { alert('module funcion 1'); }
+		function func2() { alert('module funcion 2'); }
+		function func3() { alert('module funcion 3'); }
+		function func4() { alert('module funcion 4'); }
+		function func5() { alert('module funcion 5'); }
+
+		return {
+			str1: str1,
+			str2: str2,
+			func1: func1,
+			func2: func2,
+			func3: func3,
+			func4: func4,
+			func5: func5,
+		};
+	})();
+
+	document.querySelector('#btn-504').addEventListener('click', function() {
+		console.log(module.str1, module.str2);
+		module.func1();
+	});
+}
+</script>
+
+<hr>
+
+<h2>505. Библиотека</h2>
+<script> // 505
+'use strict';
+{
+	let math = (function() {
+		function sum(arr, pow) {
+			let res = 0;
+			for (let elem of arr) {
+				res += elem ** pow;
+			}
+			return res;
+		}
+		function avg1(arr) {
+			return sum(arr, 1) / arr.length;
+		}
+		function avg2(arr) {
+			return sum(arr, 2) / arr.length;
+		}
+		function avg3(arr) {
+			return sum(arr, 3) / arr.length;
+		}
+		return {avg1: avg1, avg2: avg2, avg3: avg3};
+	})();
+
+	console.log(math.avg1([1, 2, 3]));
+	console.log(math.avg2([1, 2, 3]));
+
+	let _ = (function() {
+		function first(arr) {
+			return arr[0];
+		}
+		function last(arr) {
+			return arr[arr.length - 1];
+		}
+		function each(arr, func) {
+			for (let elem of arr) {
+				func(elem);
+			}
+		}
+		function map(arr, func) {
+			let result = [];
+			for (let elem of arr) {
+				result.push(func(elem));
+			}
+			return result;
+		}
+		function filter(arr, func) {
+			let result = [];
+			for (let elem of arr) {
+				if (func(elem)) {
+					result.push(elem);
+				}
+			}
+			return result;
+		}
+		function uniq(arr) {
+			let result = [];
+			for (let elem of arr) {
+				if (!result.includes(elem)) {
+					result.push(elem);
+				}
+			}
+			return result;
+		}
+		function compact(arr) {
+			return filter(arr, function(elem) {
+				return Boolean(elem);
+			});
+		}
+		return {first, last, each, map, filter, uniq, compact};
+	})();
+
+	console.log(_.first([1, 2, 3]));
+	console.log(_.last([1, 2, 3]));
+	console.log(_.map([1, 2, 3], function(n) { return n * 2; }));
+	console.log(_.filter([1, 2, 3, 4], function(n) { return n % 2 === 0; }));
+	console.log(_.uniq([1, 1, 2, 2, 3]));
+	console.log(_.compact([0, 1, false, 2, '', 3]));
+}
+</script>
+
+</body>
+</html>
